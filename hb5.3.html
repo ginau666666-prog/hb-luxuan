@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄璐煊生日快乐！</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fce4ec;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+            height: 100vh;
+        }
+        .popup {
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            position: absolute;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            color: white;
+            font-weight: bold;
+        }
+        h1 {
+            font-size: 18px;
+        }
+        p {
+            font-size: 14px;
+        }
+        .btn-close {
+            background-color: white;
+            color: #ec407a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-close:hover {
+            background-color: #d81b60;
+            color: white;
+        }
+
+        /* 渐变动画 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 柔和的马卡龙色
+        const colors = [
+            "#FAD0C4", "#FDCB82", "#F0E5D8", "#B5E7A0", "#FFB6B9", "#FFC3A0", "#E3B7C5", "#D4E9F1", "#FFDFDF", "#D0E1F9"
+        ];
+
+        // 100条生日祝福与生活叮嘱
+        const messages = [
+            "生日快乐，愿你每一天都笑靥如花。",
+            "祝你青春永驻，快乐无忧！",
+            "每一天都是新的开始，生日快乐！",
+            "祝你生活如诗如画，心想事成！",
+            "生日快乐，愿你生活精彩，心情愉快。",
+            "生日到，愿你事事如意，快乐永伴。",
+            "愿你的世界每天都有阳光，生日快乐！",
+            "生日到，愿你笑口常开，事事顺心。",
+            "祝你生日开心，所有梦想都成真！",
+            "愿你每个梦想都实现，每天都幸福。",
+            "生日快乐，愿你永远年轻，美丽动人！",
+            "姐姐好好吃饭",
+            "祝福你，生活甜蜜如蜜，笑容灿烂如阳光。",
+            "生日快乐，愿你拥有无限的温暖和幸福。",
+            "愿你生日快乐，每一天都如今天美好！",
+            "愿你的生活如花，岁月如歌，生日快乐！",
+            "生日快乐，愿你的每一天都如同阳光般灿烂。",
+            "祝你生日愉快，笑容灿烂，幸福满满！",
+            "生日快乐，愿你的世界永远充满色彩！",
+            "姐姐好好喝水",
+            "生日来临，愿你心想事成，幸福美满。",
+            "愿你的未来灿烂如星辰，生日快乐！",
+            "祝你生日快乐，前路光明，心情如意！",
+            "生日到，愿你笑容如花，幸福如蜜。",
+            "愿你每一天都光芒四射，生日快乐！",
+            "祝你生日快乐，永远笑口常开，幸福常伴。",
+            "生日快乐，愿你永远充满爱与美。",
+            "生日快乐，愿你的人生永远充满爱和阳光。",
+            "愿你生日快乐，每天都有好心情！",
+            "生日快乐，愿你充满活力，永远有梦想。",
+            "生日快乐，愿你未来的岁月更加精彩。",
+            "生日快乐，愿你每天都像今天一样开心。",
+            "生日快乐，愿你笑容常在，生活无忧。",
+            "生日快乐，愿你拥有爱与勇气，一直向前。",
+            "愿你生日快乐，每一天都如梦如幻，甜美如蜜。",
+            "愿你生日快乐，未来无忧，心想事成。",
+            "生日快乐，愿你所有的梦想都能成真。",
+            "祝你生日快乐，愿你每天都拥有新的希望。",
+            "生日快乐，愿你每一年的生日都更加灿烂。",
+            "愿你有一个快乐的生日，生活总是甜如蜜。",
+            "生日快乐，愿你过得比昨天更好，每天都充满阳光。",
+            "生日快乐，愿你走过的每一步都充满幸福。",
+            "生日快乐，愿你未来的日子更加光辉灿烂！",
+            "生日快乐，愿你每天都有幸福的笑容！",
+            "生日快乐，愿你拥有每一个你想要的美好。",
+            "愿你的生日充满温暖，未来充满希望。",
+            "祝你生日愉快，生活充满欢笑和温馨。",
+            "生日快乐，愿你未来的岁月更加光辉璀璨。",
+            "生日快乐，愿你心中满是阳光，笑容灿烂如花。",
+            "生日快乐，愿你每天都拥有温馨和欢乐。",
+            "生日快乐，愿你每个明天都更加美好。",
+            "生日快乐，愿你生活如诗如画，甜美无比。",
+            "生日快乐，愿你心中满是阳光，笑容灿烂。",
+            "生日快乐，愿你笑口常开，事事如意。",
+            "祝你生日快乐，愿你永远保持最美的自己。",
+            "生日快乐，愿你遇见温暖的阳光，心中永远有爱。",
+            "愿你永远活在阳光下，生日快乐！",
+            "生日快乐，愿你一生顺遂，心情愉悦！",
+            "生日快乐，愿你保持笑容，快乐永伴。",
+            "愿你年年岁岁，幸福常伴，生日快乐！",
+            "生日快乐，愿你生活无忧，心情如意。",
+            "愿你每一个生日都比上一个更美好。",
+            "生日快乐，愿你永远活力十足，梦想成真！",
+            "祝你生日快乐，永远笑容满面，事业辉煌！",
+            "生日快乐，愿你每天都像太阳一样灿烂！",
+            "祝你生日快乐，愿你的未来充满阳光！",
+            "生日快乐，愿你有更多的快乐时光！",
+            "愿你的生日如同美丽的花朵，充满色彩。",
+            "祝你生日快乐，永远拥有最美的自己！",
+            "生日快乐，愿你快乐每一天，幸福每一年。",
+            "生日快乐，愿你每个生日都比上一年更精彩。",
+            "生日快乐，愿你的每个梦都能照进现实。",
+            "生日快乐，愿你总能微笑面对生活。",
+            "生日快乐，愿你拥有一份美好的爱与陪伴！",
+            "生日快乐，愿你每一天都充满喜悦与希望。",
+            "生日快乐，愿你笑容灿烂，前程似锦。",
+            "生日快乐，愿你充满力量，永远年轻！",
+            "生日快乐，愿你的生活如诗如画，幸福美满。",
+            "生日快乐，愿你拥有温暖的陪伴，和心的安宁。",
+            "生日快乐，愿你每一年的生日都更精彩！",
+            "生日快乐，愿你的生命像这一天一样绚烂。"
+        ];
+
+        let messageIndex = 0; // 当前祝福语的索引
+
+        // 随机生成弹窗的位置
+        function getRandomPosition() {
+            const maxX = window.innerWidth - 200; // 页面宽度减去弹窗宽度
+            const maxY = window.innerHeight - 150; // 页面高度减去弹窗高度
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            return { x: randomX, y: randomY };
+        }
+
+        // 随机生成弹窗的颜色
+        function getRandomColor() {
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // 创建弹窗并随机定位
+        function createPopup(message) {
+            const popup = document.createElement("div");
+            popup.classList.add("popup");
+
+            // 祝福语内容
+            const title = document.createElement("h1");
+            title.innerText = "黄璐煊生日快乐！";
+            const text = document.createElement("p");
+            text.innerText = message;
+
+            // 关闭按钮
+            const closeBtn = document.createElement("button");
+            closeBtn.classList.add("btn-close");
+            closeBtn.innerText = "好的";
+            closeBtn.onclick = () => popup.remove();
+
+            // 设置弹窗颜色
+            popup.style.backgroundColor = getRandomColor();
+
+            // 将元素添加到弹窗中
+            popup.appendChild(title);
+            popup.appendChild(text);
+            popup.appendChild(closeBtn);
+
+            // 随机位置
+            const { x, y } = getRandomPosition();
+            popup.style.left = `${x}px`;
+            popup.style.top = `${y}px`;
+
+            // 将弹窗添加到页面
+            document.body.appendChild(popup);
+        }
+
+        // 每隔 1 秒创建一个新的弹窗
+        setInterval(() => {
+            // 获取当前祝福语
+            const message = messages[messageIndex];
+            
+            // 创建弹窗
+            createPopup(message);
+
+            // 循环祝福语
+            messageIndex = (messageIndex + 1) % messages.length;
+        }, 500); // 每 1 秒钟弹出一个新的祝福语
+    </script>
+</body>
+</html>
